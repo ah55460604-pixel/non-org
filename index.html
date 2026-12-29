@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>End Point · NOCh-201 Practical</title>
+<meta name="theme-color" content="#f5efe4">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5efe4;--paper:#fffaf1;--card:#fffdf8;--line:#e6dcc9;--line2:#d6c8ae;--ink:#22303a;--soft:#6b7680;--dim:#a19a8c;--pk:#e0457b;--pkS:#fde3ec;--tl:#e8762c;--tlS:#fdebdc;--ok:#2f9e5b;--okS:#e3f5ea;--no:#d64545;--noS:#fbe6e4;--am:#c98a1b;--sh:0 1px 0 rgba(255,255,255,.7) inset,0 10px 30px -18px rgba(60,40,10,.35)}
+body.dark{--bg:#14161a;--paper:#1a1d22;--card:#1d2026;--line:#2a2e36;--line2:#363b45;--ink:#ebe6dc;--soft:#a5a093;--dim:#6c6a63;--pk:#ff7aa6;--pkS:#3a1f2a;--tl:#ff9a52;--tlS:#3a2416;--ok:#5fd08b;--okS:#163222;--no:#ff7b7b;--noS:#3a1d1d;--am:#e7b04a;--sh:0 10px 30px -18px rgba(0,0,0,.8)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Readex Pro',system-ui,sans-serif;min-height:100vh;transition:background .4s,color .4s;background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 34px;background-attachment:fixed}
+body::before{content:'';position:fixed;inset:0 auto 0 0;width:0;border-left:2px solid color-mix(in srgb,var(--tl) 40%,transparent);left:calc(50% + min(340px,46vw));pointer-events:none;opacity:.6}
+@media (max-width:760px){body::before{display:none}}
+.mono{font-family:'JetBrains Mono',monospace}
+bdi{unicode-bidi:isolate}
+.wrap{max-width:680px;margin:0 auto;padding:18px 16px 110px;position:relative}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.logo{width:50px;height:50px;border-radius:15px;background:var(--card);border:1px solid var(--line2);display:grid;place-items:center;box-shadow:var(--sh);flex:none}
+.brand{flex:1;min-width:0}
+.brand b{display:block;font-size:19px;letter-spacing:-.01em}
+.brand small{color:var(--soft);font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:42px;height:42px;border-radius:13px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer;display:grid;place-items:center;box-shadow:var(--sh)}
+.hidden{display:none!important}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh)}
+.hero{padding:20px 20px 16px;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.hero h1{margin:0 0 6px;font-size:clamp(22px,6vw,30px);line-height:1.35;font-weight:700}
+.hero h1 span{background:linear-gradient(90deg,var(--pk),var(--tl));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:var(--soft);font-size:14px;line-height:1.8}
+.hero .kpi{display:flex;gap:16px;margin-top:12px}
+.kpi div{font-size:12px;color:var(--soft)}
+.kpi b{display:block;font:600 20px 'JetBrains Mono';color:var(--ink)}
+.sec{margin-top:18px}
+.lbl{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 8px}
+.lbl b{font-size:15px}
+.lbl span{font-size:12px;color:var(--soft)}
+.lbl button{background:none;border:0;color:var(--tl);font:500 12.5px 'Readex Pro';cursor:pointer}
+.topics{display:grid;gap:8px}
+.tp{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;transition:all .2s;text-align:right;color:var(--ink);font:inherit;width:100%}
+.tp .nm{flex:1;font-size:14.5px;font-weight:500}
+.tp .ct{font:500 12px 'JetBrains Mono';color:var(--soft)}
+.tp .bar{width:54px;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.tp .bar i{display:block;height:100%;background:var(--tl);border-radius:9px}
+.tp .ck{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--line2);display:grid;place-items:center;font-size:13px;color:transparent;transition:all .2s;flex:none}
+.tp.on{border-color:var(--pk);background:color-mix(in srgb,var(--pkS) 55%,var(--card))}
+.tp.on .ck{background:linear-gradient(135deg,var(--pk),var(--tl));border-color:var(--pk);color:#fff}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;padding:5px;border-radius:16px;background:var(--paper);border:1px solid var(--line)}
+.seg button{padding:10px 6px;border-radius:12px;border:0;background:none;color:var(--soft);font:500 14px 'Readex Pro';cursor:pointer;transition:all .2s}
+.seg button small{display:block;font-size:11px;opacity:.8;font-weight:400}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 10px -4px rgba(0,0,0,.25);font-weight:600}
+.seg button.on.pk{color:var(--pk)}
+.btn{border:0;border-radius:16px;padding:15px 18px;font:600 16px 'Readex Pro';cursor:pointer;transition:transform .12s,filter .2s;color:var(--ink);background:var(--card);border:1.5px solid var(--line2)}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.pk{background:linear-gradient(135deg,var(--pk),var(--tl));color:#fff;border:0;box-shadow:0 12px 24px -12px var(--pk)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.pri:disabled{opacity:.3}
+.go{width:100%;margin-top:18px;display:flex;align-items:center;justify-content:center;gap:10px}
+.resume{display:flex;align-items:center;gap:12px;padding:14px;margin-top:14px;border-color:color-mix(in srgb,var(--am) 45%,var(--line))}
+.resume div{flex:1;font-size:13.5px}
+.resume small{display:block;color:var(--soft);font-size:12px}
+.resume .btn{padding:9px 14px;font-size:14px}
+/* quiz */
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.qhead .tt{flex:1;font-size:13px;color:var(--soft)}
+.qhead .k{font:600 14px 'JetBrains Mono'}
+.bur{position:relative;height:38px;margin:4px 0 14px;cursor:pointer}
+.bur svg{width:100%;height:100%;display:block;overflow:visible}
+.qcard{padding:18px 18px 16px}
+.qmeta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{font:500 11.5px 'Readex Pro';padding:3px 10px;border-radius:99px;background:var(--paper);border:1px solid var(--line);color:var(--soft)}
+.chip.n{font-family:'JetBrains Mono'}
+.qtext{direction:ltr;text-align:left;font-size:clamp(16.5px,4.2vw,19px);font-weight:600;line-height:1.6;margin-bottom:14px}
+.opts{display:grid;gap:9px;direction:ltr}
+.op{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:15px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:400 15.5px/1.55 'Readex Pro';text-align:left;cursor:pointer;transition:all .18s;width:100%}
+.op:hover{border-color:var(--line2)}
+.op .L{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font:600 13px 'JetBrains Mono';border:1.5px solid var(--line2);flex:none;color:var(--soft);transition:all .18s}
+.op.sel{border-color:var(--tl);background:var(--tlS)}
+.op.sel .L{background:var(--tl);border-color:var(--tl);color:#fff}
+.op.ok{border-color:var(--ok);background:var(--okS)}
+.op.ok .L{background:var(--ok);border-color:var(--ok);color:#fff}
+.op.no{border-color:var(--no);background:var(--noS)}
+.op.no .L{background:var(--no);border-color:var(--no);color:#fff}
+.opts.done .op:not(.ok):not(.no){opacity:.5}
+.opts.done .op{cursor:default}
+.op.ok{animation:pop .35s ease}
+.op.no{animation:shake .35s ease}
+@keyframes pop{50%{transform:scale(1.015)}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.exp{margin-top:12px;padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--tl);animation:rise .35s ease}
+.exp.bad{border-inline-start-color:var(--no)}
+.exp .v{font-weight:700;font-size:15px;margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.exp .v.ok{color:var(--ok)}.exp .v.no{color:var(--no)}
+.exp .ans{font-size:13px;color:var(--soft);margin-bottom:8px}
+.exp .ansv{direction:ltr;text-align:left;color:var(--ok);font-weight:500;font-size:14.5px;margin-top:4px;padding:8px 12px;border-radius:10px;background:var(--okS)}
+.exp .why{font-size:15px;line-height:2}
+.draw{margin-top:12px;border-radius:14px;background:var(--paper);border:1px solid var(--line);padding:8px}
+.draw svg{width:100%;height:auto;display:block;direction:ltr}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.navb{position:sticky;bottom:0;margin-top:14px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;background:linear-gradient(180deg,transparent,var(--bg) 30%)}
+.navb .btn{flex:1}
+.navb #bPrev{flex:0 0 auto;padding-inline:18px}
+.grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;direction:ltr}
+.grid button{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--soft);font:500 12px 'JetBrains Mono';cursor:pointer}
+.grid button.a{background:var(--tlS);border-color:var(--tl);color:var(--ink)}
+.grid button.c{border-color:var(--ink);color:var(--ink);font-weight:700}
+/* results */
+.res{padding:22px 18px;text-align:center}
+.flask{width:150px;margin:0 auto 6px;display:block}
+.res h2{margin:4px 0 2px;font-size:24px}
+.res .sc{font:600 44px 'JetBrains Mono';letter-spacing:-.02em}
+.res p{color:var(--soft);margin:4px 0 0;font-size:14px}
+.tbars{display:grid;gap:10px;padding:16px}
+.tb{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:13.5px}
+.tb .tr{grid-column:1/-1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.tb .tr i{display:block;height:100%;border-radius:9px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.tb span{font:500 12px 'JetBrains Mono';color:var(--soft)}
+.rv{padding:14px 16px;margin-top:10px}
+.rv .q{direction:ltr;text-align:left;font-weight:600;font-size:15px;line-height:1.6}
+.rv .a{direction:ltr;text-align:left;font-size:14px;margin-top:6px;display:grid;gap:3px}
+.rv .a .x{color:var(--no)}.rv .a .y{color:var(--ok)}
+.rv .w{margin-top:8px;font-size:14px;line-height:1.9;color:var(--soft);border-top:1px dashed var(--line2);padding-top:8px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(20,16,10,.45);backdrop-filter:blur(4px);display:grid;place-items:center;padding:20px;animation:fade .2s}
+.modal .card{max-width:380px;width:100%;padding:20px;text-align:center}
+.modal h3{margin:0 0 6px}
+.modal p{margin:0 0 14px;color:var(--soft);font-size:14px;line-height:1.8}
+.modal .col{display:grid;gap:8px}
+@keyframes fade{from{opacity:0}}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:all .3s;z-index:60;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.foot{text-align:center;color:var(--dim);font-size:12px;margin-top:26px}
+.wm{position:fixed;bottom:6px;left:10px;font:500 10.5px 'JetBrains Mono';color:var(--dim);opacity:.7;pointer-events:none;z-index:40;direction:ltr}
+.view{animation:rise .35s ease}
+.drop{position:fixed;top:-20px;width:9px;height:12px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--pk);pointer-events:none;z-index:70;animation:fall 1.2s cubic-bezier(.5,0,.8,.6) forwards}
+@keyframes fall{to{transform:translateY(110vh);opacity:.2}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo"><svg width="30" height="34" viewBox="0 0 30 34"><rect x="12" y="1" width="6" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.2" y="8" width="3.6" height="9" fill="var(--tl)" opacity=".85"/><path d="M15 18v3" stroke="currentColor" stroke-width="1.6"/><path d="M11 22h8l7 10H4z" fill="var(--pkS)" stroke="var(--pk)" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+    <div class="brand"><b>End Point</b><small>Practical Non-Organic · بنك الأسئلة</small></div>
+    <button class="ib hidden" id="bHome" title="الرئيسية">⌂</button>
+    <button class="ib" id="bDark" title="الوضع">☾</button>
+  </header>
+
+  <main id="vHome" class="view">
+    <section class="card hero">
+      <div>
+        <h1>وصّل لـ <span>الـ end point</span><br>قبل الامتحان</h1>
+        <p>الـ 60 سؤال بتوع البنك بنفس كلام الدكتور، ومع كل سؤال شرح مبسط بالعربي.</p>
+        <div class="kpi"><div><b id="kSolved">0</b>اتحلّوا</div><div><b id="kAcc">—</b>الدقة</div><div><b id="kWeak">0</b>محتاجين مراجعة</div></div>
+      </div>
+      <svg id="heroFlask" width="96" height="130" viewBox="0 0 96 130"></svg>
+    </section>
+    <div id="resumeBox"></div>
+
+    <section class="sec">
+      <div class="lbl"><b>المواضيع</b><button id="tAll">اختار الكل</button></div>
+      <div class="topics" id="topics"></div>
+    </section>
+
+    <section class="sec">
+      <div class="lbl"><b>طريقة الحل</b></div>
+      <div class="seg" id="mode"><button data-v="practice" class="on pk">تدريب<small>الإجابة والشرح على طول</small></button><button data-v="exam">امتحان<small>النتيجة في الآخر</small></button></div>
+    </section>
+
+    <section class="sec">
+      <div class="lbl"><b>عدد الأسئلة</b><span id="avail"></span></div>
+      <div class="seg" id="count"><button data-v="10">10</button><button data-v="20" class="on">20</button><button data-v="30">30</button><button data-v="0">الكل</button></div>
+    </section>
+
+    <section class="sec">
+      <div class="lbl"><b>الترتيب</b></div>
+      <div class="seg" id="order"><button data-v="smart" class="on">الأضعف الأول<small>عشوائي ذكي</small></button><button data-v="seq">بالترتيب<small>زي البنك</small></button><button data-v="wrong">غلطاتي بس<small id="wrongN">0</small></button></div>
+    </section>
+
+    <button class="btn pk go" id="bStart">▶ ابدأ المعايرة</button>
+    <div class="foot">Made by Ahmed Anwar Abd El-Nabi</div>
+  </main>
+
+  <main id="vQuiz" class="view hidden">
+    <div class="qhead"><span class="tt" id="qTitle"></span><span class="k" id="qK"></span></div>
+    <div class="bur" id="bur" title="اضغط على أي سؤال"><svg id="burSvg" viewBox="0 0 640 38" preserveAspectRatio="none"></svg></div>
+    <div id="qBox"></div>
+    <div id="gridBox"></div>
+    <div class="navb"><button class="btn pri" id="bNext">→ التالي</button><button class="btn" id="bPrev">السابق ←</button></div>
+  </main>
+
+  <main id="vRes" class="view hidden">
+    <section class="card res" id="resTop"></section>
+    <section class="card sec" style="padding:0"><div class="lbl" style="margin:14px 16px 0"><b>حسب الموضوع</b></div><div class="tbars" id="tbars"></div></section>
+    <div class="acts"><button class="btn pk" id="rWrong">🔁 حل غلطك</button><button class="btn" id="rHome">⌂ الرئيسية</button></div>
+    <section class="sec"><div class="lbl"><b id="rvT">مراجعة الغلط</b></div><div id="review"></div></section>
+    <div class="foot">Made by Ahmed Anwar Abd El-Nabi</div>
+  </main>
+</div>
+<div class="wm">© Ahmed Anwar Abd El-Nabi</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = {"T":{"safety":"🥽 السلامة في المعمل","glass":"🧪 الأدوات والتعيير","conc":"⚖️ التركيز والحسابات","std":"🎯 المحاليل القياسية","ind":"🌸 الدلائل ومنحنى المعايرة","mix":"🔀 خليط HCl و CH₃COOH","buf":"🛡️ المحاليل المنظمة (Buffer)"},"Q":[{"n":1,"q":"Which item must you wear to protect your eyes from chemical splashes?","o":["Rubber gloves","Safety goggles","Lab coat","Closed-toe shoes"],"a":1,"t":"safety","e":"الـ Safety goggles هي اللي بتحمي العين من رشّ الكيماويات. الجوانتي للإيد، والبالطو للهدوم، والجزمة المقفولة للرجل."},{"n":2,"q":"What is the correct way to draw a solution into a pipette?","o":["By mouth suction","By blowing gently into the solution","Using a rubber suction bulb or pipette filler","By pressing the tip against the bottle wall"],"a":2,"t":"safety","e":"ممنوع تشفط بالبُق خالص. لازم rubber bulb أو pipette filler عشان المادة ما توصلش لبُقك."},{"n":3,"q":"What should you do first for a minor thermal burn?","o":["Apply oil to the burn","Rub the burn","Cover the burn tightly with cloth","Cool the burn under cool running water"],"a":3,"t":"safety","e":"الحرق البسيط: برّده تحت مية جارية باردة (cool) على طول. الزيت والدعك والربط الضيق بيضرّوا."},{"n":4,"q":"What is the safe way to heat a flammable organic solvent in the lab?","o":["Heat it directly over an open flame","Heat it using a hot plate or hot water bath","Heat it in a tightly closed container","Heat it and leave the heat source unattended"],"a":1,"t":"safety","e":"المذيب القابل للاشتعال ما يتسخنش على لهب مكشوف. نسخنه على hot plate أو حمام مية سخنة (water bath)."},{"n":5,"q":"If a mercury thermometer breaks, what should you do first?","o":["Sweep it into the trash","Wash it down the sink","Contact the lab instructor and restrict access to the area","Ignore it if the amount is small"],"a":2,"t":"safety","e":"الزئبق سام. أول حاجة: بلّغ المشرف وامنع حد يقرب من المكان. ما ترميهوش في الزبالة ولا الحوض."},{"n":6,"q":"Why shouldn't hot glassware be placed in cold water?","o":["The water would evaporate immediately","It turns the glass cloudy","It contaminates the water supply","Rapid cooling may cause it to shatter"],"a":3,"t":"safety","e":"التبريد المفاجئ للزجاج السخن بيعمل thermal shock، والزجاج ممكن يتكسر (shatter)."},{"n":7,"q":"What should you do first if a chemical splashes into your eyes?","o":["Immediately rinse with plenty of water at the eyewash station","Rub the eyes","Close the eyes and wait","Apply a neutralizing acid"],"a":0,"t":"safety","e":"لو مادة دخلت عينك: اغسلها فوراً بمية كتير في الـ eyewash station. ما تدعكش وما تحطش أي مادة تانية."},{"n":8,"q":"What is the correct way to smell a chemical in the lab?","o":["Inhale deeply directly from the container","Hold the container close to your nose","Only if the instructor tells you to, by fanning the vapor toward your nose","Place it under your nose and breathe gently"],"a":2,"t":"safety","e":"ما تشمّش من الإزازة مباشرة. ولو المشرف سمح، هوّي البخار بإيدك ناحية مناخيرك (fanning)."},{"n":9,"q":"Which of these is prohibited in the laboratory?","o":["Wearing safety goggles","Eating, drinking, and smoking","Writing notes in your notebook","Wearing a lab coat"],"a":1,"t":"safety","e":"الأكل والشرب والتدخين ممنوعين في المعمل عشان خطر التسمم والحريق."},{"n":10,"q":"What should you do before working with an open flame?","o":["Pour the solvent near the flame","Tie back long hair and loose clothes","Remove your safety goggles","Leave the heat source unattended"],"a":1,"t":"safety","e":"قبل اللهب: اربط الشعر الطويل والهدوم الواسعة عشان ما تمسكش نار."},{"n":11,"q":"Which footwear is acceptable in the laboratory?","o":["Closed shoes","Open sandals","Bare feet","Flip-flops"],"a":0,"t":"safety","e":"المسموح بس هو الجزمة المقفولة (Closed shoes) عشان تحمي رجلك من الانسكاب والزجاج المكسور."},{"n":12,"q":"How should hot glassware be handled?","o":["By holding it against your lab coat","With bare hands, quickly","By the neck while it is hot","With gloves or beaker tongs"],"a":3,"t":"safety","e":"الزجاج السخن يتمسك بجوانتي حراري أو بـ beaker tongs، مش بإيدك."},{"n":13,"q":"How should a test tube be heated?","o":["In a tightly closed system","Pointed toward a classmate to watch it","Vertically, while looking into the tube","At an angle, pointed away from you and others"],"a":3,"t":"safety","e":"الأنبوبة تتسخن مايلة (at an angle) وفتحتها بعيد عنك وعن اللي جنبك، عشان لو المادة فارت."},{"n":14,"q":"Which item is designed to deliver a fixed volume accurately?","o":["Beaker","Conical flask","Measuring cylinder","Volumetric pipette"],"a":3,"t":"glass","e":"الـ Volumetric pipette معمولة عشان تنقل حجم واحد ثابت (fixed volume) بدقة عالية."},{"n":15,"q":"At what level should your eyes be when you read the meniscus in a burette?","o":["At the level of the meniscus","Above the meniscus","Below the meniscus","At the level of the stopcock"],"a":0,"t":"glass","e":"عينك لازم تبقى في نفس مستوى الـ meniscus بالظبط، عشان تتفادى الـ parallax error."},{"n":16,"q":"In a titration, the standard solution of known concentration is placed in the:","o":["Conical flask","Beaker","Burette","Volumetric flask"],"a":2,"t":"glass","e":"المحلول القياسي المعروف تركيزه (standard) بيتحط في الـ Burette."},{"n":17,"q":"The sample of unknown concentration (titrand) is placed in the:","o":["Conical flask","Burette","Dropper","Funnel"],"a":0,"t":"glass","e":"العينة المجهولة (titrand) بتتحط في الـ Conical flask."},{"n":18,"q":"Compared with a graduated pipette, a volumetric pipette:","o":["Delivers a variable volume","Delivers one fixed volume with high accuracy","Is less accurate","Is used only for rough measurements"],"a":1,"t":"glass","e":"الـ graduated pipette بتديك أحجام مختلفة. الـ volumetric pipette بتدي حجم واحد ثابت بدقة أعلى."},{"n":19,"q":"Which glassware is used for rough measurement of volume?","o":["Volumetric pipette","Measuring cylinder","Burette","Volumetric flask"],"a":1,"t":"glass","e":"الـ Measuring cylinder للقياس التقريبي (rough). الباقيين أدوات دقيقة."},{"n":20,"q":"The standard solution added from the burette is called the:","o":["Indicator","Solute","Titrand","Titrant"],"a":3,"t":"glass","e":"الـ Titrant هو المحلول القياسي اللي بينزل من البيوريت. والـ titrand هو اللي في الدورق."},{"n":21,"q":"Quantitative analysis is concerned with:","o":["Detecting whether a substance is present","Identifying unknown ions only","Determining the amount (concentration) of a substance","Naming organic compounds"],"a":2,"t":"conc","e":"Quantitative يعني \"كمّي\": بنحدد الكمية أو التركيز. أما Qualitative فبنكشف المادة موجودة ولا لأ."},{"n":22,"q":"In an acid–base titration, the end point is the point at which:","o":["The indicator changes color","The burette is empty","The pH equals 7","The flask becomes warm"],"a":0,"t":"ind","e":"الـ End point هي اللحظة اللي الدليل (indicator) بيغيّر فيها لونه، وهي اللي بنشوفها بعينينا."},{"n":23,"q":"Molarity is defined as the number of:","o":["Gram equivalents per liter of solution","Moles of solute per liter of solution","Moles of solute per kg of solvent","Grams of solute per 100 g of solution"],"a":1,"t":"conc","e":"Molarity = عدد المولات في لتر محلول (mol/L). والـ Molality بالكيلو مذيب، والـ Normality بالـ gram equivalents."},{"n":24,"q":"What is the equivalent weight of H₂SO₄ for complete acid–base neutralization? (Molecular weight = 98.)","o":["49 g/eq","98 g/eq","32.7 g/eq","196 g/eq"],"a":0,"t":"conc","e":"Eq. wt = M.wt ÷ n. والـ H₂SO₄ فيه 2 H⁺، يعني 98 ÷ 2 = 49 g/eq."},{"n":25,"q":"What is the equivalent weight of Ca(OH)₂ for complete acid–base neutralization? (Molecular weight = 74.)","o":["74 g/eq","148 g/eq","24.7 g/eq","37 g/eq"],"a":3,"t":"conc","e":"Ca(OH)₂ فيه 2 OH⁻، يعني 74 ÷ 2 = 37 g/eq."},{"n":26,"q":"What is the equivalent weight of H₃PO₄ for complete acid–base neutralization? (Molecular weight = 98.)","o":["32.7 g/eq","49 g/eq","98 g/eq","294 g/eq"],"a":0,"t":"conc","e":"H₃PO₄ فيه 3 H⁺، يعني 98 ÷ 3 = 32.7 g/eq."},{"n":27,"q":"Which relation applies at the equivalence point of an acid–base titration when N₁ and N₂ are the normalities for that reaction?","o":["N₁V₁ = N₂V₂","N₁/V₁ = N₂/V₂","N₁V₂ = N₂V₁","N₁ + V₁ = N₂ + V₂"],"a":0,"t":"conc","e":"عند الـ equivalence point عدد الـ equivalents متساوي من الناحيتين: N₁V₁ = N₂V₂."},{"n":28,"q":"In an acid–base reaction, what does the factor n represent when calculating the equivalent weight of an acid?","o":["The number of replaceable OH⁻","The number of electrons","The number of H⁺ ions neutralized per molecule","The number of atoms in the molecule"],"a":2,"t":"conc","e":"في الحمض، n = عدد أيونات الـ H⁺ اللي بتتعادل من الجزيء الواحد."},{"n":29,"q":"Which substance is a primary standard?","o":["HCl","Anhydrous Na₂CO₃","NaOH","CH₃COOH"],"a":1,"t":"std","e":"الـ Na₂CO₃ اللا مائي (anhydrous) نقي وثابت وينفع يتوزن مباشرة، فهو primary standard. أما HCl و NaOH فمش ثابتين."},{"n":30,"q":"Which property is NOT desirable in a primary standard substance?","o":["High purity","Stability at drying temperature","A low formula weight","Solubility and rapid reaction"],"a":2,"t":"std","e":"الـ primary standard المفروض يكون formula weight بتاعه عالي، عشان غلطة الوزن تبقى صغيرة. فالـ low formula weight مش مرغوب."},{"n":31,"q":"A secondary standard solution is one that:","o":["Is prepared by direct weighing of a primary standard","Is standardized by titration against a standard solution","Is always 100% pure","Needs no standardization"],"a":1,"t":"std","e":"الـ Secondary standard تركيزه بيتحدد بالمعايرة قدام محلول standard."},{"n":32,"q":"An acid–base indicator is a substance that:","o":["Neutralizes the acid in the flask","Shows one color in acidic medium and another in alkaline medium","Increases the volume of the titrant","Has the same color at every pH"],"a":1,"t":"ind","e":"الـ Indicator بيبقى له لون في الوسط الحمضي ولون تاني في القاعدي."},{"n":33,"q":"Universal (multirange) indicators are suitable for:","o":["Rough determination of pH","Weighing primary standards","Standardizing NaOH","Accurate end point detection in quantitative titrations"],"a":0,"t":"ind","e":"الـ Universal indicator بيديك pH تقريبي (rough)، مش end point دقيقة."},{"n":34,"q":"A primary standard solution is prepared by:","o":["Mixing equal volumes of acid and base","Approximate dilution of a concentrated stock","Standardization against another solution","Direct weighing and dilution to a known volume in a volumetric flask"],"a":3,"t":"std","e":"الـ primary standard solution بيتعمل بالوزن المباشر، وبعدين تكمّل لحجم معروف في volumetric flask."},{"n":35,"q":"What does a 1.00 N solution contain?","o":["1 mole of solute per kg of solvent","1 g of solute per mL","1.00 gram equivalent of solute per liter of solution","1 mole of solute per liter of solution in every reaction"],"a":2,"t":"conc","e":"1.00 N يعني 1 gram equivalent من المذاب في لتر محلول."},{"n":36,"q":"What is the transition range of phenolphthalein, and how does its color change as pH rises?","o":["3.1–4.4, red to yellow","4.2–6.3, red to yellow","6.8–8.4, yellow to red","8.3–10.0, from colorless to pink"],"a":3,"t":"ind","e":"Phenolphthalein مداه 8.3–10.0، ولونه بيتحول من عديم اللون لبمبي (pink) مع زيادة الـ pH."},{"n":37,"q":"What is the approximate pH transition range of methyl orange?","o":["3.1–4.4","8.3–10.0","6.8–8.4","1–2"],"a":0,"t":"ind","e":"Methyl orange مداه 3.1–4.4، يعني بيشتغل في الوسط الحمضي."},{"n":38,"q":"Which statement correctly defines the equivalence point of a titration?","o":["The point at which the indicator changes color","The point at which the pH is always exactly 7","The point at which the titration is started","The theoretical point at which the reaction is stoichiometrically complete"],"a":3,"t":"ind","e":"الـ Equivalence point نقطة نظرية: التفاعل بيخلص فيها stoichiometrically. أما الـ end point فهي تغيّر لون الدليل."},{"n":39,"q":"In the section protocol for standardizing HCl against 10.0 mL of 0.100 N Na₂CO₃, what is done when the end point falls within 10.0 ± 0.2 mL?","o":["Calculate a correction factor for the bottle label","Discard the solution","Add concentrated acid","Repeat the preparation from the start"],"a":0,"t":"std","e":"لو الـ end point جت في حدود 10.0 ± 0.2 mL، بنحسب correction factor ونكتبه على ليبل الإزازة."},{"n":40,"q":"What is the correction factor (F)?","o":["Desired normality ÷ determined normality","Determined normality × desired normality","Determined normality ÷ desired normality","Determined volume − desired volume"],"a":2,"t":"std","e":"F = Determined normality ÷ Desired normality، يعني الفعلي على المطلوب."},{"n":41,"q":"Which of the following is NOT a method of expressing concentration?","o":["Molality","Formality","Normality","Viscosity"],"a":3,"t":"conc","e":"الـ Viscosity (اللزوجة) خاصية فيزيائية، مش طريقة للتعبير عن التركيز."},{"n":42,"q":"When HCl is titrated with NaOH using phenolphthalein, which color signals the end point in the section procedure?","o":["Red","Yellow","Faint pink","Colorless"],"a":2,"t":"ind","e":"HCl مع NaOH بالـ phenolphthalein: الـ end point هي أول لون بمبي خفيف (faint pink)."},{"n":43,"q":"A titration curve is a plot of:","o":["pH of the titrated solution against volume of titrant","Temperature against time","Volume against concentration","Color against pH"],"a":0,"t":"ind","e":"الـ Titration curve: الـ pH على المحور الرأسي، وحجم الـ titrant على المحور الأفقي."},{"n":44,"q":"Which of the following affects the shape of an acid–base titration curve?","o":["The color of the indicator only","The strengths and concentrations of the acid and base","The size of the flask","The color of the burette stand"],"a":1,"t":"ind","e":"شكل المنحنى بيعتمد على قوة الحمض والقاعدة وتركيزهم."},{"n":45,"q":"What is the expected pH at the equivalence point when HCl is titrated with NaOH at 25 °C?","o":["3.1","4.74","8.3","7.0"],"a":3,"t":"ind","e":"حمض قوي (HCl) مع قاعدة قوية (NaOH): الملح متعادل، فالـ pH عند الـ equivalence point = 7.0."},{"n":46,"q":"The best indicator for titrating CH₃COOH with NaOH is:","o":["Methyl orange","Methyl red","Phenolphthalein","Universal indicator"],"a":2,"t":"ind","e":"CH₃COOH حمض ضعيف مع قاعدة قوية، فالـ equivalence point بتبقى قاعدية (> 7). علشان كده الـ Phenolphthalein (8.3–10) هو المناسب."},{"n":47,"q":"Why is methyl orange unsuitable as an indicator for the titration of acetic acid with NaOH?","o":["Its transition range (pH 3.1–4.4) lies above the equivalence point pH","Its transition range (pH 3.1–4.4) does not fall within the inflection (steep) region of the titration curve","It is active only in basic solutions","It reacts irreversibly with acetic acid"],"a":1,"t":"ind","e":"مدى الـ Methyl orange (3.1–4.4) مش واقع في الجزء الحاد (steep region) من منحنى الأسيتيك مع NaOH، فهيغيّر لونه بدري قبل الـ equivalence."},{"n":48,"q":"At the equivalence point of a weak acid titrated with a strong base, the pH is:","o":["Exactly 7","Less than 7","Greater than 7","Equal to the pKa"],"a":2,"t":"ind","e":"حمض ضعيف مع قاعدة قوية: الملح الناتج (CH₃COO⁻) قاعدي، فالـ pH أكبر من 7."},{"n":49,"q":"What is the main use of a titration curve in choosing an indicator?","o":["To determine the mass of the primary standard","To select the glassware size","To adjust the temperature of the titration","To identify the most suitable indicator, the one giving the smallest error"],"a":3,"t":"ind","e":"من المنحنى بنختار الدليل اللي مداه جوه الجزء الحاد، فيدي أقل error."},{"n":50,"q":"Why is a titration repeated 3 times?","o":["To average concordant results and reduce random error","To confirm that the indicator has not expired","To correct the systematic error of an impure reagent","To bring the solution to equilibrium"],"a":0,"t":"mix","e":"بنكرر 3 مرات عشان ناخد متوسط القراءات المتقاربة (concordant) ونقلل الـ random error."},{"n":51,"q":"In the experiment of determining an HCl and CH₃COOH mixture with NaOH (methyl orange, then phenolphthalein), which component is estimated from Vh, the volume at the methyl orange end point?","o":["Acetic acid","Total acidity","HCl (strong acid)","The normality of NaOH"],"a":2,"t":"mix","e":"الـ Methyl orange بيقلب بدري، عند الحمض القوي بس. فالـ Vh بيقدّر الـ HCl."},{"n":52,"q":"In the experiment of determining an HCl and CH₃COOH mixture with NaOH (methyl orange, then phenolphthalein), what does VT, the total volume at the phenolphthalein end point, represent?","o":["Total acidity (HCl + CH₃COOH)","HCl only","CH₃COOH only","The indicator volume"],"a":0,"t":"mix","e":"الـ Phenolphthalein بيقلب بعد ما الحمضين يتعادلوا، فالـ VT يمثّل total acidity (HCl + CH₃COOH)."},{"n":53,"q":"In the HCl and CH₃COOH mixture experiment with NaOH, Vh is the volume at the methyl orange end point and VT is the total volume at the phenolphthalein end point. Which expression gives the NaOH volume used by CH₃COOH?","o":["VT + Vh","VT × Vh","Vh − VT","VT − Vh"],"a":3,"t":"mix","e":"الكلي ناقص الـ HCl يطلع حجم الأسيتيك: VT − Vh."},{"n":54,"q":"In the HCl + CH₃COOH mixture titration, which color change marks the first end point with methyl orange?","o":["Pink to colorless","Yellow to blue","Red to yellow/orange","Colorless to pink"],"a":2,"t":"mix","e":"Methyl orange أحمر في الحمض، وعند الـ end point بيقلب أصفر/برتقاني: Red → yellow/orange."},{"n":55,"q":"For a buffer made from acetic acid and sodium acetate at a fixed total concentration, when is the buffer capacity highest?","o":["[CH₃COONa] / [CH₃COOH] = 1 and pH = pKa","[CH₃COONa] ≫ [CH₃COOH]","[CH₃COOH] ≫ [CH₃COONa]","The buffer is greatly diluted"],"a":0,"t":"buf","e":"أعلى buffer capacity لما نسبة الملح للحمض = 1، يعني pH = pKa."},{"n":56,"q":"Which species in an acetate buffer reacts with added H₃O⁺?","o":["Na⁺","CH₃COO⁻","CH₃COOH","All species react equally"],"a":1,"t":"buf","e":"الـ H₃O⁺ اللي بيتضاف بيتفاعل مع القاعدة المرافقة CH₃COO⁻ ويحولها CH₃COOH."},{"n":57,"q":"What happens when an acetate buffer is moderately diluted with water without changing the acetate-to-acetic-acid ratio?","o":["Its pH drops sharply and its buffer capacity increases","Its pH rises sharply and its buffer capacity stays constant","Its pH stays approximately the same and its buffer capacity decreases","Its pH stays approximately the same and its buffer capacity increases"],"a":2,"t":"buf","e":"التخفيف ما بيغيّرش النسبة، فالـ pH تقريباً ثابت. لكن التركيز قلّ، فالـ buffer capacity بتقل."},{"n":58,"q":"Which pair forms an acidic buffer?","o":["NH₃ / NH₄Cl","CH₃COOH / CH₃COONa","HCl / NaCl","NaOH / NaCl"],"a":1,"t":"buf","e":"Acidic buffer = حمض ضعيف + ملحه: CH₃COOH / CH₃COONa."},{"n":59,"q":"Which pair forms a basic buffer?","o":["HCl / NaCl","NH₃(aq) / NH₄Cl","CH₃COOH / CH₃COONa","H₂SO₄ / Na₂SO₄"],"a":1,"t":"buf","e":"Basic buffer = قاعدة ضعيفة + ملحها: NH₃ / NH₄Cl."},{"n":60,"q":"Why is CH₃COONa, rather than NaCl, used with acetic acid to make a buffer?","o":["It makes the solution neutral","It lowers the volume of the solution","It increases the ionization of acetic acid","It supplies the conjugate base CH₃COO⁻"],"a":3,"t":"buf","e":"الـ CH₃COONa بيدي القاعدة المرافقة CH₃COO⁻ اللي الـ buffer محتاجها. أما NaCl فما بيديش حاجة مفيدة."}]};
+const $ = id => document.getElementById(id);
+const LS = { get(k, d) { try { const v = localStorage.getItem('ep_' + k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem('ep_' + k, JSON.stringify(v)); } catch {} }, del(k) { try { localStorage.removeItem('ep_' + k); } catch {} } };
+const Q = DATA.Q, QBY = Object.fromEntries(Q.map(q => [q.n, q])), TK = Object.keys(DATA.T);
+const TC = { safety: '#c9a01b', glass: '#e8762c', conc: '#5b6ee1', std: '#8a5cd6', ind: '#e0457b', mix: '#d9563b', buf: '#2f9e5b' };
+let STATS = LS.get('stats', {}), CFG = Object.assign({ topics: TK.slice(), mode: 'practice', count: 20, order: 'smart' }, LS.get('cfg', {})), S = null;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const bd = t => String(t).replace(/([A-Za-z0-9₀-₉⁺⁻±≫×÷=.()\[\]/–\-][A-Za-z0-9₀-₉⁺⁻±≫×÷=.,()\[\]/–\- ]*[A-Za-z0-9₀-₉⁺⁻)\]])/g, '<bdi dir="ltr">$1</bdi>');
+const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 1800); }
+
+/* sound */
+const SFX = (() => { let ac; const ctx = () => ac || (ac = new (window.AudioContext || window.webkitAudioContext)());
+  const tone = (f, d, type = 'sine', g = .06, when = 0) => { try { const c = ctx(), o = c.createOscillator(), v = c.createGain(), t = c.currentTime + when; o.type = type; o.frequency.setValueAtTime(f, t); v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + .01); v.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(v).connect(c.destination); o.start(t); o.stop(t + d + .02); } catch {} };
+  return { ok() { tone(880, .12, 'sine', .05); tone(1320, .18, 'sine', .04, .07); }, no() { tone(220, .18, 'triangle', .05); tone(180, .22, 'triangle', .04, .08); }, tap() { tone(1400, .04, 'square', .015); }, drip() { tone(1200, .06, 'sine', .04); tone(700, .12, 'sine', .03, .04); }, done() { [523, 659, 784, 1046].forEach((f, i) => tone(f, .25, 'sine', .045, i * .1)); } }; })();
+
+/* drawings */
+const svgW = (w, h, s) => `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" direction="ltr" style="direction:ltr" font-family="JetBrains Mono, monospace">${s}</svg>`;
+function flaskSVG(level, color, big) {
+  const pink = color;
+  return `<defs><clipPath id="fc${big ? 'b' : 's'}"><path d="M38 20h20v34l30 62a6 6 0 0 1-5 9H13a6 6 0 0 1-5-9l30-62z"/></clipPath></defs>
+  <g clip-path="url(#fc${big ? 'b' : 's'})"><rect x="0" y="${125 - level}" width="96" height="${level + 5}" fill="${pink}" opacity=".85"><animate attributeName="y" from="125" to="${125 - level}" dur="1.2s" fill="freeze"/></rect>
+  <path d="M0 ${125 - level} q12 -4 24 0 t24 0 t24 0 t24 0 v6 H0z" fill="#fff" opacity=".25"><animateTransform attributeName="transform" type="translate" values="0 0;-24 0;0 0" dur="3s" repeatCount="indefinite"/></path></g>
+  <path d="M38 20h20v34l30 62a6 6 0 0 1-5 9H13a6 6 0 0 1-5-9l30-62z" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <rect x="34" y="14" width="28" height="7" rx="3" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
+  <path d="M28 100h10M24 108h8" stroke="var(--ink)" stroke-width="1.4" opacity=".4"/>`;
+}
+const DR = {
+  ph: () => svgW(360, 150, (() => { const x = p => 20 + p * 22.8; let s = ''; for (let p = 0; p <= 14; p++) s += `<line x1="${x(p)}" y1="118" x2="${x(p)}" y2="124" stroke="var(--soft)"/><text x="${x(p)}" y="138" font-size="9" text-anchor="middle" fill="var(--soft)">${p}</text>`;
+    const g = `<defs><linearGradient id="phg"><stop offset="0" stop-color="#e5484d"/><stop offset=".5" stop-color="#3fae5a"/><stop offset="1" stop-color="#5b4ad6"/></linearGradient></defs><rect x="20" y="104" width="319" height="12" rx="6" fill="url(#phg)" opacity=".8"/>`;
+    const band = (a, b, y, c1, c2, nm, left) => `<rect x="${x(a)}" y="${y}" width="${x(b) - x(a)}" height="16" rx="5" fill="${c1}"/><rect x="${x(a) + (x(b) - x(a)) / 2}" y="${y}" width="${(x(b) - x(a)) / 2}" height="16" rx="5" fill="${c2}"/><text x="${left ? x(a) - 5 : x(b) + 6}" y="${y + 12}" font-size="10" text-anchor="${left ? 'end' : 'start'}" fill="var(--ink)">${nm}</text><text x="${x(a)}" y="${y - 3}" font-size="8.5" fill="var(--soft)">${a}–${b}</text>`;
+    return g + s + band(3.1, 4.4, 30, '#e5484d', '#f2a33a', 'Methyl orange', 1) + band(8.3, 10, 66, '#f3eee6', '#ff6fa0', 'Phenolphthalein') + `<line x1="${x(7)}" y1="20" x2="${x(7)}" y2="118" stroke="var(--soft)" stroke-dasharray="3 3"/><text x="${x(7)}" y="14" font-size="9" text-anchor="middle" fill="var(--soft)">pH 7</text>`; })()),
+  curve: () => svgW(360, 170, (() => { const X = v => 34 + v * 6.2, Y = p => 150 - p * 10; let a = '', w = ''; for (let v = 0; v <= 50; v += .5) { const d = v - 25; const ps = 7 + 5.5 * Math.tanh(d / 1.1) + (d < 0 ? -0.0 : 0); const pw = d < -0.01 ? 4.75 + Math.log10((v + .4) / (25.4 - v)) : 8.8 + 3.2 * Math.tanh(d / 3); a += (v ? 'L' : 'M') + X(v).toFixed(1) + ' ' + Y(Math.max(1, Math.min(13, ps))).toFixed(1); w += (v ? 'L' : 'M') + X(v).toFixed(1) + ' ' + Y(Math.max(2.6, Math.min(12.2, pw))).toFixed(1); }
+    return `<line x1="34" y1="150" x2="350" y2="150" stroke="var(--soft)"/><line x1="34" y1="10" x2="34" y2="150" stroke="var(--soft)"/>
+    <rect x="34" y="${Y(10)}" width="316" height="${Y(8.3) - Y(10)}" fill="#ff6fa0" opacity=".16"/><text x="346" y="${Y(9.2) + 3}" font-size="9" text-anchor="end" fill="#d63a76">phenolphthalein</text>
+    <rect x="34" y="${Y(4.4)}" width="316" height="${Y(3.1) - Y(4.4)}" fill="#f2a33a" opacity=".2"/><text x="346" y="${Y(3.75) + 3}" font-size="9" text-anchor="end" fill="#c66f12">methyl orange</text>
+    <path d="${a}" fill="none" stroke="var(--tl)" stroke-width="2.4"/><path d="${w}" fill="none" stroke="var(--pk)" stroke-width="2.4" stroke-dasharray="6 4"/>
+    <circle cx="${X(25)}" cy="${Y(7)}" r="4" fill="var(--tl)"/><circle cx="${X(25)}" cy="${Y(8.75)}" r="4" fill="var(--pk)"/>
+    <text x="${X(25) - 8}" y="${Y(7) + 4}" font-size="9" text-anchor="end" fill="var(--tl)">strong: pH 7</text><text x="${X(25) + 8}" y="${Y(8.75) + 14}" font-size="9" fill="var(--pk)">weak acid: pH &gt; 7</text>
+    <text x="40" y="20" font-size="9" fill="var(--soft)">pH</text><text x="348" y="164" font-size="9" text-anchor="end" fill="var(--soft)">V NaOH →</text>`; })()),
+  meniscus: () => svgW(360, 140, `<rect x="150" y="10" width="60" height="120" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M152 70 Q180 92 208 70 V128 H152z" fill="var(--tl)" opacity=".35"/><path d="M152 70 Q180 92 208 70" fill="none" stroke="var(--tl)" stroke-width="2"/>${[30, 50, 70, 90, 110].map(y => `<line x1="150" y1="${y}" x2="164" y2="${y}" stroke="var(--ink)"/>`).join('')}<circle cx="70" cy="81" r="10" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="73" cy="81" r="3.5" fill="var(--ink)"/><line x1="82" y1="81" x2="230" y2="81" stroke="var(--pk)" stroke-width="1.6" stroke-dasharray="5 4"/><text x="240" y="85" font-size="11" fill="var(--pk)">✓ eye level</text><text x="240" y="100" font-size="9" fill="var(--soft)">read the bottom</text><text x="240" y="112" font-size="9" fill="var(--soft)">of the meniscus</text>`),
+  eqwt: () => svgW(360, 120, [['H₂SO₄', '98', '2', '49'], ['Ca(OH)₂', '74', '2', '37'], ['H₃PO₄', '98', '3', '32.7']].map((r, i) => `<g transform="translate(${10 + i * 118},14)"><rect width="104" height="92" rx="12" fill="var(--card)" stroke="var(--line2)"/><text x="52" y="22" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="600">${r[0]}</text><text x="52" y="46" font-size="11" text-anchor="middle" fill="var(--soft)">${r[1]} ÷ ${r[2]}</text><line x1="20" y1="56" x2="84" y2="56" stroke="var(--line2)"/><text x="52" y="78" font-size="15" text-anchor="middle" fill="var(--pk)" font-weight="600">${r[3]}</text></g>`).join('')),
+  mix: () => svgW(360, 120, `<line x1="20" y1="60" x2="340" y2="60" stroke="var(--line2)" stroke-width="10" stroke-linecap="round"/><line x1="20" y1="60" x2="150" y2="60" stroke="#f2a33a" stroke-width="10" stroke-linecap="round"/><line x1="150" y1="60" x2="300" y2="60" stroke="#ff6fa0" stroke-width="10"/><circle cx="150" cy="60" r="8" fill="#f2a33a" stroke="var(--card)" stroke-width="3"/><circle cx="300" cy="60" r="8" fill="#ff6fa0" stroke="var(--card)" stroke-width="3"/><text x="150" y="28" font-size="12" text-anchor="middle" fill="var(--ink)" font-weight="600">Vh</text><text x="150" y="42" font-size="9" text-anchor="middle" fill="var(--soft)">methyl orange</text><text x="300" y="28" font-size="12" text-anchor="middle" fill="var(--ink)" font-weight="600">VT</text><text x="300" y="42" font-size="9" text-anchor="middle" fill="var(--soft)">phenolphthalein</text><text x="85" y="88" font-size="11" text-anchor="middle" fill="#c66f12">HCl</text><text x="225" y="88" font-size="11" text-anchor="middle" fill="#d63a76">CH₃COOH = VT − Vh</text><text x="20" y="110" font-size="9" fill="var(--soft)">0 mL</text>`),
+  buf: () => svgW(360, 130, `<rect x="20" y="30" width="140" height="70" rx="14" fill="var(--tlS)" stroke="var(--tl)"/><text x="90" y="60" font-size="12" text-anchor="middle" fill="var(--ink)">CH₃COOH</text><text x="90" y="80" font-size="9" text-anchor="middle" fill="var(--soft)">weak acid · eats OH⁻</text><rect x="200" y="30" width="140" height="70" rx="14" fill="var(--pkS)" stroke="var(--pk)"/><text x="270" y="60" font-size="12" text-anchor="middle" fill="var(--ink)">CH₃COO⁻</text><text x="270" y="80" font-size="9" text-anchor="middle" fill="var(--soft)">conj. base · eats H₃O⁺</text><text x="180" y="70" font-size="16" text-anchor="middle" fill="var(--soft)">⇄</text><text x="180" y="120" font-size="10" text-anchor="middle" fill="var(--ink)">best when ratio = 1 → pH = pKa</text>`)
+};
+const DRQ = { 15: 'meniscus', 24: 'eqwt', 25: 'eqwt', 26: 'eqwt', 28: 'eqwt', 36: 'ph', 37: 'ph', 42: 'ph', 33: 'ph', 45: 'curve', 46: 'curve', 47: 'curve', 48: 'curve', 49: 'curve', 43: 'curve', 44: 'curve', 51: 'mix', 52: 'mix', 53: 'mix', 54: 'mix', 55: 'buf', 56: 'buf', 57: 'buf', 58: 'buf', 59: 'buf', 60: 'buf' };
+
+/* home */
+function stat(n) { return STATS[n] || { c: 0, w: 0, last: null }; }
+function isWeak(n) { const s = stat(n); return s.last === false; }
+function paintHome() {
+  const solved = Q.filter(q => stat(q.n).c + stat(q.n).w > 0), c = Q.reduce((a, q) => a + stat(q.n).c, 0), w = Q.reduce((a, q) => a + stat(q.n).w, 0), weak = Q.filter(q => isWeak(q.n));
+  $('kSolved').textContent = `${solved.length}/60`; $('kAcc').textContent = c + w ? Math.round(c / (c + w) * 100) + '%' : '—'; $('kWeak').textContent = weak.length; $('wrongN').textContent = weak.length + ' سؤال';
+  const acc = c + w ? c / (c + w) : 0, lvl = 18 + solved.length / 60 * 70;
+  $('heroFlask').innerHTML = flaskSVG(lvl, acc >= .85 ? '#ff6fa0' : acc >= .5 ? '#ffc3d6' : '#e8eef2', false);
+  $('topics').innerHTML = TK.map(k => { const qs = Q.filter(q => q.t === k), cc = qs.reduce((a, q) => a + stat(q.n).c, 0), ww = qs.reduce((a, q) => a + stat(q.n).w, 0); return `<button class="tp ${CFG.topics.includes(k) ? 'on' : ''}" data-k="${k}"><span class="ck">✓</span><span class="nm">${bd(DATA.T[k])}</span><span class="bar"><i style="width:${cc + ww ? cc / (cc + ww) * 100 : 0}%;background:${TC[k]}"></i></span><span class="ct">${qs.length}</span></button>`; }).join('');
+  const av = pool().length; $('avail').textContent = `متاح ${av}`;
+  [['mode', CFG.mode], ['count', String(CFG.count)], ['order', CFG.order]].forEach(([id, v]) => $(id).querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === v)));
+  $('tAll').textContent = CFG.topics.length === TK.length ? 'شيل الكل' : 'اختار الكل';
+  const sv = LS.get('save', null);
+  $('resumeBox').innerHTML = sv ? `<div class="card resume"><span style="font-size:22px">💾</span><div>عندك محاولة متسجلة<small>${sv.title} · سؤال ${sv.i + 1} من ${sv.ids.length}</small></div><button class="btn pri" id="bRes">كمّل</button><button class="btn" id="bResX">✕</button></div>` : '';
+  if (sv) { $('bRes').onclick = () => { S = sv; LS.del('save'); view('vQuiz'); renderQ(); }; $('bResX').onclick = () => { LS.del('save'); paintHome(); }; }
+  $('bStart').disabled = !av;
+}
+function pool() { let p = Q.filter(q => CFG.topics.includes(q.t)); if (CFG.order === 'wrong') p = p.filter(q => isWeak(q.n)); return p; }
+$('topics').onclick = e => { const b = e.target.closest('.tp'); if (!b) return; const k = b.dataset.k; CFG.topics = CFG.topics.includes(k) ? CFG.topics.filter(x => x !== k) : [...CFG.topics, k]; SFX.tap(); save(); paintHome(); };
+$('tAll').onclick = () => { CFG.topics = CFG.topics.length === TK.length ? [] : TK.slice(); save(); paintHome(); };
+['mode', 'count', 'order'].forEach(id => $(id).onclick = e => { const b = e.target.closest('button'); if (!b) return; CFG[id] = id === 'count' ? +b.dataset.v : b.dataset.v; SFX.tap(); save(); paintHome(); });
+function save() { LS.set('cfg', CFG); }
+
+/* quiz */
+function start(ids, title, mode) {
+  S = { ids, i: 0, ans: {}, ord: Object.fromEntries(ids.map(n => [n, shuffle([0, 1, 2, 3])])), mode, title, t0: Date.now() };
+  view('vQuiz'); renderQ(); SFX.drip();
+}
+$('bStart').onclick = () => {
+  let p = pool(); if (!p.length) return toast('اختار موضوع الأول');
+  if (CFG.order === 'seq') p = p.slice().sort((a, b) => a.n - b.n);
+  else { const sc = q => { const s = stat(q.n); return (s.last === false ? 0 : s.c + s.w === 0 ? 1 : 2) + Math.random() * .9; }; p = shuffle(p).sort((a, b) => sc(a) - sc(b)); }
+  const n = CFG.count ? Math.min(CFG.count, p.length) : p.length; let ids = p.slice(0, n).map(q => q.n);
+  if (CFG.order !== 'seq') ids = shuffle(ids);
+  const title = CFG.topics.length === TK.length ? 'كل المواضيع' : CFG.topics.length === 1 ? DATA.T[CFG.topics[0]] : `${CFG.topics.length} مواضيع`;
+  start(ids, (CFG.mode === 'exam' ? '📝 ' : '') + title, CFG.mode);
+};
+function burette() {
+  const n = S.ids.length, done = Object.keys(S.ans).length, w = 600 / n; let t = '';
+  for (let k = 0; k <= n; k++) { const x = 20 + k * w, big = k % 5 === 0 || k === n; t += `<line x1="${x}" y1="${big ? 6 : 10}" x2="${x}" y2="14" stroke="var(--soft)" stroke-width="${big ? 1.2 : .7}"/>`; }
+  let cells = ''; S.ids.forEach((id, k) => { const a = S.ans[id]; const col = a == null ? 'transparent' : S.mode === 'exam' ? 'var(--tl)' : a.ok ? 'var(--ok)' : 'var(--no)'; if (a != null) cells += `<rect x="${20 + k * w + .8}" y="17" width="${Math.max(1, w - 1.6)}" height="10" rx="2" fill="${col}" opacity=".75"/>`; });
+  const cx = 20 + (S.i + .5) * w;
+  $('burSvg').innerHTML = `<rect x="18" y="15" width="604" height="14" rx="7" fill="var(--paper)" stroke="var(--line2)"/><defs><linearGradient id="bg2"><stop offset="0" stop-color="var(--pk)"/><stop offset="1" stop-color="var(--tl)"/></linearGradient></defs><rect x="${20 + done * w}" y="17" width="${600 - done * w}" height="10" rx="3" fill="url(#bg2)" opacity=".28"/>${cells}${t}<path d="M${cx - 6} 36 L${cx} 31 L${cx + 6} 36z" fill="var(--ink)"/><path d="M622 22h10" stroke="var(--line2)" stroke-width="3"/><circle cx="636" cy="22" r="3" fill="var(--tl)" opacity="${done ? 1 : .3}"/>`;
+}
+$('bur').onclick = e => { const r = $('burSvg').getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 640, k = Math.floor((x - 20) / (600 / S.ids.length)); if (k >= 0 && k < S.ids.length) go(k); };
+function go(k) { if (k === S.i) return; S.i = k; renderQ(); SFX.tap(); scrollTo({ top: 0, behavior: 'smooth' }); }
+function renderQ() {
+  const id = S.ids[S.i], q = QBY[id], ord = S.ord[id], a = S.ans[id], prac = S.mode === 'practice', done = prac && a != null;
+  $('qTitle').innerHTML = bd(S.title); $('qK').textContent = `${S.i + 1} / ${S.ids.length}`; burette();
+  $('qBox').innerHTML = `<div class="card qcard"><div class="qmeta"><span class="chip" style="color:${TC[q.t]};border-color:${TC[q.t]}55">${bd(DATA.T[q.t])}</span><span class="chip n">Q${q.n}</span></div><div class="qtext">${esc(q.q)}</div><div class="opts ${done ? 'done' : ''}" id="opts">${ord.map((oi, k) => { let c = ''; if (a != null) { if (prac) { if (oi === q.a) c = 'ok'; else if (oi === a.oi) c = 'no'; } else if (oi === a.oi) c = 'sel'; } return `<button class="op ${c}" data-oi="${oi}"><span class="L">${'ABCD'[k]}</span><span>${esc(q.o[oi])}</span></button>`; }).join('')}</div></div>${done ? expHTML(q, a.ok) : ''}`;
+  $('bPrev').disabled = S.i === 0;
+  const last = S.i === S.ids.length - 1;
+  $('bNext').textContent = last ? (prac ? 'النتيجة ✓' : 'سلّم الامتحان ✓') : '→ التالي';
+  $('bNext').disabled = prac && a == null;
+  $('gridBox').innerHTML = prac ? '' : `<div class="grid">${S.ids.map((n, k) => `<button data-k="${k}" class="${S.ans[n] != null ? 'a' : ''} ${k === S.i ? 'c' : ''}">${k + 1}</button>`).join('')}</div>`;
+}
+function expHTML(q, ok) {
+  const L = 'ABCD'[S.ord[q.n].indexOf(q.a)], dr = DRQ[q.n];
+  return `<div class="exp ${ok ? '' : 'bad'}"><div class="v ${ok ? 'ok' : 'no'}">${ok ? '✓ صح' : '✗ غلط'}</div>${ok ? '' : `<div class="ans">الإجابة الصح:<div class="ansv">${L}) ${esc(q.o[q.a])}</div></div>`}<div class="why">💡 ${bd(q.e)}</div>${dr ? `<div class="draw">${DR[dr]()}</div>` : ''}</div>`;
+}
+$('gridBox').onclick = e => { const b = e.target.closest('[data-k]'); if (b) go(+b.dataset.k); };
+$('qBox').onclick = e => {
+  const b = e.target.closest('.op'); if (!b) return; const id = S.ids[S.i], q = QBY[id];
+  if (S.mode === 'practice' && S.ans[id] != null) return;
+  const oi = +b.dataset.oi, ok = oi === q.a; S.ans[id] = { oi, ok };
+  if (S.mode === 'practice') { rec(id, ok); ok ? SFX.ok() : SFX.no(); if (ok) drip(b); try { navigator.vibrate && navigator.vibrate(ok ? 12 : [30, 40, 30]); } catch {} renderQ(); const ex = document.querySelector('.exp'); if (ex) setTimeout(() => { const r = ex.getBoundingClientRect(); if (r.top > innerHeight * .65) scrollBy({ top: r.top - innerHeight * .4, behavior: 'smooth' }); }, 100); }
+  else { SFX.tap(); renderQ(); }
+};
+function drip(el) { const r = el.getBoundingClientRect(); const d = document.createElement('div'); d.className = 'drop'; d.style.left = (r.left + 24) + 'px'; d.style.top = r.top + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 1300); }
+function rec(id, ok) { const s = stat(id); ok ? s.c++ : s.w++; s.last = ok; STATS[id] = s; LS.set('stats', STATS); }
+$('bPrev').onclick = () => { if (S.i > 0) go(S.i - 1); };
+$('bNext').onclick = () => {
+  if (S.i < S.ids.length - 1) return go(S.i + 1);
+  if (S.mode === 'exam') { const left = S.ids.filter(n => S.ans[n] == null).length; if (left) return modal(`فاضل ${left} سؤال من غير إجابة`, 'تسلّم كده ولا ترجع تكمّلهم؟', [['ارجع كمّل', 'pri', () => { const k = S.ids.findIndex(n => S.ans[n] == null); go(k); }], ['سلّم', '', finish]]); }
+  finish();
+};
+document.addEventListener('keydown', e => {
+  if ($('vQuiz').classList.contains('hidden') || document.querySelector('.modal')) return;
+  const k = e.key.toUpperCase(), m = { 1: 0, 2: 1, 3: 2, 4: 3, A: 0, B: 1, C: 2, D: 3 }[k];
+  if (m != null) { const b = document.querySelectorAll('#opts .op')[m]; b && b.click(); }
+  else if (e.key === 'Enter' || e.key === 'ArrowRight') { if (!$('bNext').disabled) $('bNext').click(); }
+  else if (e.key === 'ArrowLeft') $('bPrev').click();
+});
+
+/* results */
+function finish() {
+  if (S.mode === 'exam') S.ids.forEach(n => { const a = S.ans[n]; rec(n, !!(a && a.ok)); });
+  LS.del('save');
+  const n = S.ids.length, right = S.ids.filter(id => S.ans[id] && S.ans[id].ok).length, pct = Math.round(right / n * 100), wrong = S.ids.filter(id => !(S.ans[id] && S.ans[id].ok));
+  const col = pct >= 85 ? '#ff6fa0' : pct >= 50 ? '#ffc3d6' : '#e8eef2';
+  const [h, p] = pct >= 85 ? ['End point ✓ وصلت!', 'اللون بمبي ثابت، ما شاء الله 🌸'] : pct >= 50 ? ['قربت من الـ end point', 'لون بمبي خفيف… شوية مراجعة على الغلط وتقفلها 💪'] : ['لسه محتاج شوية titrant', 'راجع الشرح تحت وحل غلطك تاني 🤍'];
+  $('resTop').innerHTML = `<svg class="flask" viewBox="0 0 96 130">${flaskSVG(18 + pct * .8, col, true)}</svg><div class="sc">${pct}%</div><h2>${h}</h2><p>${right} صح من ${n} · ${Math.round((Date.now() - S.t0) / 60000)} دقيقة</p><p>${p}</p>`;
+  $('tbars').innerHTML = TK.filter(k => S.ids.some(id => QBY[id].t === k)).map(k => { const ids = S.ids.filter(id => QBY[id].t === k), r = ids.filter(id => S.ans[id] && S.ans[id].ok).length; return `<div class="tb"><b style="font-weight:500">${bd(DATA.T[k])}</b><span>${r}/${ids.length}</span><div class="tr"><i style="width:0;background:${TC[k]}" data-w="${r / ids.length * 100}"></i></div></div>`; }).join('');
+  setTimeout(() => document.querySelectorAll('.tb i').forEach(i => i.style.width = i.dataset.w + '%'), 80);
+  $('rvT').textContent = wrong.length ? `مراجعة الغلط (${wrong.length})` : 'مفيش غلط 🎉';
+  $('review').innerHTML = wrong.map(id => { const q = QBY[id], a = S.ans[id]; return `<div class="card rv"><div class="qmeta"><span class="chip n">Q${q.n}</span><span class="chip">${bd(DATA.T[q.t])}</span></div><div class="q">${esc(q.q)}</div><div class="a">${a ? `<span class="x">✗ ${esc(q.o[a.oi])}</span>` : '<span class="x">✗ (من غير إجابة)</span>'}<span class="y">✓ ${esc(q.o[q.a])}</span></div><div class="w">💡 ${bd(q.e)}</div>${DRQ[q.n] ? `<div class="draw">${DR[DRQ[q.n]]()}</div>` : ''}</div>`; }).join('');
+  $('rWrong').classList.toggle('hidden', !wrong.length);
+  $('rWrong').onclick = () => start(shuffle(wrong), '🔁 حل غلطك', 'practice');
+  S.done = true; view('vRes'); scrollTo({ top: 0 }); SFX.done();
+}
+$('rHome').onclick = () => view('vHome');
+
+/* nav */
+function view(v) { ['vHome', 'vQuiz', 'vRes'].forEach(x => $(x).classList.toggle('hidden', x !== v)); $('bHome').classList.toggle('hidden', v === 'vHome'); if (v === 'vHome') paintHome(); const el = $(v); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }
+function modal(t, p, btns) { const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = `<div class="card"><h3>${t}</h3><p>${p}</p><div class="col">${btns.map((b, i) => `<button class="btn ${b[1]}" data-i="${i}">${b[0]}</button>`).join('')}</div></div>`; m.onclick = e => { const b = e.target.closest('[data-i]'); if (b || e.target === m) { m.remove(); if (b) btns[+b.dataset.i][2](); } }; document.body.appendChild(m); }
+$('bHome').onclick = () => {
+  if (!$('vQuiz').classList.contains('hidden') && S && !S.done && Object.keys(S.ans).length) return modal('هتخرج؟', 'ممكن تحفظ مكانك وتكمّل بعدين.', [['💾 احفظ واطلع', 'pri', () => { LS.set('save', S); view('vHome'); }], ['اطلع من غير حفظ', '', () => view('vHome')], ['لا، هكمّل', '', () => {}]]);
+  view('vHome');
+};
+function setDark(d) { document.body.classList.toggle('dark', d); $('bDark').textContent = d ? '☀' : '☾'; document.querySelector('meta[name=theme-color]').content = d ? '#14161a' : '#f5efe4'; }
+setDark(LS.get('dark', matchMedia('(prefers-color-scheme: dark)').matches));
+$('bDark').onclick = () => { const d = !document.body.classList.contains('dark'); LS.set('dark', d); setDark(d); SFX.tap(); };
+addEventListener('beforeunload', () => { if (S && !S.done && Object.keys(S.ans).length && !$('vQuiz').classList.contains('hidden')) LS.set('save', S); });
+paintHome();
+</script>
+</body>
+</html>
